@@ -2,6 +2,7 @@
 
   import {useEffect, useState, useRef} from 'react';
   import {storage} from '@/lib/storage';
+  import { nombreDeArchivo } from '@/lib/archivo';
   import preguntas from '@/data/preguntas.json';
   import carreras from '@/data/carreras.json';
   import ConsejoVocacional from '@/components/resultado/ConsejoVocacional';
@@ -10,6 +11,9 @@
   import {primeraPreguntaSinResponder} from '@/lib/progreso';
   import { validarNombre } from '@/lib/nombre';
   import {useRouter} from 'next/navigation';
+
+  const MENSAJE_ERROR_PDF =
+  'No se pudo generar tu PDF en este momento. Revisa tu conexión a internet y vuelve a intentarlo.';
 
   export default function Resultado() {
     const router = useRouter();
@@ -21,6 +25,8 @@
     const [resultado, setResultado] = useState(null);
     const [top10, setTop10] = useState(null);
     const [indicePendiente, setIndicePendiente] = useState(null);
+    const [generando, setGenerando] = useState(false);
+    const [falloPdf, setFalloPdf] = useState(false);
     
 
     useEffect(() => {      
@@ -50,6 +56,7 @@
     };
 
     const handleAbrirDialogo = () => {
+      setFalloPdf(false);
       dialogRef.current.showModal();
     };
 
@@ -57,16 +64,57 @@
       dialogRef.current.close();
     };
 
-    const handleDescargar = (evento) => {
+    async function handleDescargar(evento) {
       evento.preventDefault();
+      if (generando) return;
+
       const validacion = validarNombre(nombre);
       if (!validacion.valido) {
         setErrorNombre(validacion.error);
         setIntentosFallidos(intentosFallidos + 1);
         nombreRef.current.focus();
         return;
-      }      
-      handleCerrarDialogo();
+      }
+
+      setFalloPdf(false);
+      setGenerando(true);
+
+      try {
+        const { pdf } = await import('@react-pdf/renderer');
+        const { default: ResultadoPdf } = await import(
+          '../../components/resultado/ResultadoPdf'
+        );
+
+        const hoy = new Date();
+        const fecha = hoy.toLocaleDateString('es-PE', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+        });
+        const fechaIso = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
+
+        const blob = await pdf(
+          <ResultadoPdf
+            nombre={validacion.nombre}
+            fecha={fecha}
+            carreras={top10}
+          />
+        ).toBlob();
+
+        const url = URL.createObjectURL(blob);
+        const enlace = document.createElement('a');
+        enlace.href = url;
+        enlace.download = nombreDeArchivo(validacion.nombre, fechaIso);
+        enlace.click();
+        URL.revokeObjectURL(url);
+
+        handleCerrarDialogo();
+      } catch (error) {
+        console.error('Error al generar el PDF:', error);
+        setFalloPdf(true);
+      } finally {
+        setGenerando(false);
+      }
     };
 
     const handleDialogoCerrado = () => {
@@ -169,6 +217,13 @@
                 </p>
               )}
 
+              {falloPdf && (
+                <p role="alert" className="mt-4 font-medium text-error">
+                  <span aria-hidden="true">⚠ </span>
+                  {MENSAJE_ERROR_PDF}
+                </p>
+              )}
+
               <div className="mt-6 flex gap-2">
                 <button
                   type="button"
@@ -179,9 +234,16 @@
                 </button>
                 <button
                   type="submit"
-                  className="relative isolate flex basis-1/2 items-center justify-center min-h-11.5 rounded-lg border-2 border-transparent px-4 gap-2 text-texto-oscuro font-medium touch-manipulation focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amanecer focus-visible:ring-offset-2 focus-visible:ring-offset-noche before:absolute before:-inset-0.5 before:-z-10 before:rounded-lg before:bg-amanecer before:content-[''] before:transition-[filter,scale] before:duration-150 before:ease-out hover:before:brightness-110 motion-safe:active:before:scale-[0.97]"
+                  aria-disabled={generando}
+                  className="relative isolate flex basis-1/2 items-center justify-center min-h-11.5 rounded-lg border-2 border-transparent px-4 gap-2 text-texto-oscuro font-medium touch-manipulation aria-disabled:cursor-wait focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amanecer focus-visible:ring-offset-2 focus-visible:ring-offset-noche before:absolute before:-inset-0.5 before:-z-10 before:rounded-lg before:bg-amanecer before:content-[''] before:transition-[filter,scale] before:duration-150 before:ease-out hover:before:brightness-110 motion-safe:active:before:scale-[0.97]"
                 >
-                  Descargar PDF
+                  {generando && (
+                    <span
+                      aria-hidden="true"
+                      className="size-4 rounded-full border-2 border-texto-oscuro border-t-transparent motion-safe:animate-spin"
+                    />
+                  )}
+                  {generando ? 'Generando…' : 'Descargar PDF'}
                 </button>
               </div>
             </form>
