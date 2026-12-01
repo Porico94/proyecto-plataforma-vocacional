@@ -19,6 +19,7 @@
     const router = useRouter();
     const dialogRef = useRef(null);
     const nombreRef = useRef(null);
+    const dialogReiniciarRef = useRef(null);
     const [nombre, setNombre] = useState('');
     const [errorNombre, setErrorNombre] = useState('');
     const [intentosFallidos, setIntentosFallidos] = useState(0);
@@ -49,6 +50,10 @@
       router.push('/test');
     };
 
+    const handleAbrirReiniciar = () => {
+      dialogReiniciarRef.current.showModal();
+    };
+
     const handleReiniciar = () => {
       storage.remove(storage.keys.RESPUESTAS);
       storage.remove(storage.keys.INDICE);
@@ -62,6 +67,10 @@
 
     const handleCerrarDialogo = () => {
       dialogRef.current.close();
+    };
+
+    const handleCerrarReiniciar = () => {
+      dialogReiniciarRef.current.close();
     };
 
     async function handleDescargar(evento) {
@@ -176,7 +185,7 @@
             
             <button
               className="flex sm:flex-1 items-center justify-center min-h-11.5 rounded-lg border-2 px-4 gap-2 border-texto-claro/50 text-texto-claro touch-manipulation focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amanecer focus-visible:ring-offset-2 focus-visible:ring-offset-noche transition-[border-color,background-color] duration-150 ease-out hover:border-texto-claro/80 hover:bg-texto-claro/5 active:bg-texto-claro/10"
-              onClick={handleReiniciar}>
+              onClick={handleAbrirReiniciar}>
               Reiniciar test
             </button>
           </div>
@@ -247,6 +256,29 @@
                 </button>
               </div>
             </form>
+          </dialog>
+          <dialog
+            ref={dialogReiniciarRef}
+            className="m-auto w-[calc(100%-2rem)] max-w-md rounded-xl border-2 border-texto-claro/50 bg-noche p-5 text-texto-claro backdrop:bg-black/65"
+          >
+            <h2 className="font-voz text-xl font-medium text-pretty">¿Quieres reiniciar el test?</h2>
+            <p className="mt-2 text-texto-claro/80">Se borrarán todas tus respuestas y tus resultados actuales, y esta acción no se puede deshacer.</p>
+            <div className="mt-6 flex gap-2">
+                  <button
+                    type="button"
+                    className="flex basis-1/2 items-center justify-center min-h-11.5 rounded-lg border-2 px-4 gap-2 border-texto-claro/50 text-texto-claro touch-manipulation focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amanecer focus-visible:ring-offset-2 focus-visible:ring-offset-noche transition-[border-color,background-color] duration-150 ease-out hover:border-texto-claro/80 hover:bg-texto-claro/5 active:bg-texto-claro/10"
+                    onClick={handleCerrarReiniciar}
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    type="button"
+                    className="flex basis-1/2 items-center justify-center min-h-11.5 rounded-lg border-2 px-4 gap-2 border-error text-error font-medium touch-manipulation focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amanecer focus-visible:ring-offset-2 focus-visible:ring-offset-noche transition-[background-color] duration-150 ease-out hover:bg-texto-claro/5 active:bg-texto-claro/10"
+                    onClick={handleReiniciar}
+                  >
+                    Sí, reiniciar
+                  </button>
+            </div>
           </dialog>
         </main>
       );
