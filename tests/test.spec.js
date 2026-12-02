@@ -124,9 +124,14 @@ test.describe('Reiniciar test', () => {
     }, respuestas);
     await page.reload();
 
+    await expect(page.getByRole('heading', { level: 1, name: /¡Listo!/ })).toBeVisible();
     await expect(page.getByText(/Falta completar/)).toHaveCount(0);
     await page.getByRole('button', { name: 'Reiniciar test' }).click();
 
+    const dialogo = page.getByRole('dialog');
+    await expect(dialogo).toBeVisible();
+    await dialogo.getByRole('button', { name: 'Sí, reiniciar' }).click();
+    
     await expect(page).toHaveURL(/\/test$/);
     await expect(page.getByRole('heading', { name: /Nuevo bloque/ })).toBeVisible();
     await page.getByRole('button', { name: 'Continuar' }).click();
