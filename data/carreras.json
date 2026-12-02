@@ -2539,7 +2539,7 @@
   },
   {
     "id": "gastronomia-tecnica",
-    "nombre": "Gastronomía",
+    "nombre": "Gastronomía (técnico)",
     "tipo": "tecnica",
     "duracionAnios": 3,
     "vocacionRelacionada": "gastronomia",
@@ -2867,7 +2867,7 @@
   },
   {
     "id": "ciencia-datos",
-    "nombre": "Ciencia de Datos e Inteligencia Artificial",
+    "nombre": "Ciencia de Datos e IA",
     "tipo": "universitaria",
     "duracionAnios": 5,
     "vocacionRelacionada": "ciencia-datos-tecnica",
@@ -2920,7 +2920,7 @@
   },
   {
     "id": "ciencia-datos-tecnica",
-    "nombre": "Ciencia de Datos e Inteligencia Artificial",
+    "nombre": "Ciencia de Datos e IA (técnico)",
     "tipo": "tecnica",
     "duracionAnios": 3,
     "vocacionRelacionada": "ciencia-datos",
