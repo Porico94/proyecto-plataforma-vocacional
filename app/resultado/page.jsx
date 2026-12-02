@@ -150,8 +150,10 @@
 
     if (!resultado) {
       return (
-        <main className="mx-auto w-full max-w-2xl px-4 py-8">
-          <h1>Cargando resultados...</h1>
+        <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col items-center justify-center px-4 py-8 text-center">
+          <h1 className="font-voz text-2xl leading-snug font-medium text-pretty text-texto-claro sm:text-3xl">
+            Cargando resultados…
+          </h1>
         </main>
       );
     } else {
