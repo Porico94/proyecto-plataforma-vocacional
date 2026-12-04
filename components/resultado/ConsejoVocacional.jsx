@@ -70,7 +70,7 @@ const consejos = [
   },
   {
     titulo: 'Aprende a usar herramientas actuales',
-    texto: 'En institutos y universidades a veces los sílabos van muy atrasados. Dominar herramientas digitales desde la universidad marca una diferencia enorme cuando buscas prácticas o trabajo. Por ejemplo, aprende a usar la IA es una herramienta potente para aprender y practicar sobre cualquier tema.',
+    texto: 'En institutos y universidades a veces los sílabos van muy atrasados. Dominar herramientas digitales desde la universidad marca una diferencia enorme cuando buscas prácticas o trabajo. Por ejemplo, la IA es una herramienta potente para aprender y practicar sobre cualquier tema.',
     icono: (
       <>
         <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" />
@@ -95,7 +95,7 @@ export default function ConsejoVocacional() {
         Si llegaste hasta aquí es porque te tomas en serio esta nueva etapa. Para empezar con el pie derecho, ten presente estos consejos:
       </p>      
 
-      <ul className="flex flex-col">
+      <ul role="list" className="flex flex-col">
         {consejos.map((consejo, index) => (
           <li key={consejo.titulo} className="border-b border-texto-claro/20">
             <details name="consejos" open={index === 0} className="group">

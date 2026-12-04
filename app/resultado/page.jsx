@@ -163,7 +163,7 @@
             <h1 className="mb-8 font-voz text-2xl leading-snug font-medium text-pretty text-texto-claro sm:text-3xl">
               ¡Listo! Estas son las 10 carreras que mejor encajan contigo.
             </h1>            
-            <ol className="flex flex-col gap-4">
+            <ol role="list" className="flex flex-col gap-4">
               {top10.map((carrera, index) => (
                 <li key={carrera.carreraId}>
                   <div className="flex items-baseline justify-between gap-3">
