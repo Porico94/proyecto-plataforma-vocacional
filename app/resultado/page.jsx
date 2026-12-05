@@ -201,10 +201,11 @@
           </div>
           <dialog
             ref={dialogRef}
+            aria-labelledby="dialogo-nombre-titulo"
             onClose={handleDialogoCerrado}
             className="m-auto w-[calc(100%-2rem)] max-w-md rounded-xl border-2 border-texto-claro/50 bg-noche p-5 text-texto-claro backdrop:bg-black/65"
           >
-            <h2 className="font-voz text-xl font-medium text-pretty">¿Quieres poner tu nombre en el documento PDF?</h2>
+            <h2 id="dialogo-nombre-titulo" className="font-voz text-xl font-medium text-pretty">¿Quieres poner tu nombre en el documento PDF?</h2>
             <p id="nombre-ayuda" className="mt-2 text-texto-claro/80">Es opcional. Si lo dejas vacío, el PDF sale sin nombre.</p>
 
             <form onSubmit={handleDescargar}>
@@ -269,10 +270,12 @@
           </dialog>
           <dialog
             ref={dialogReiniciarRef}
+            aria-labelledby="dialogo-reiniciar-titulo"
+            aria-describedby="dialogo-reiniciar-texto"
             className="m-auto w-[calc(100%-2rem)] max-w-md rounded-xl border-2 border-texto-claro/50 bg-noche p-5 text-texto-claro backdrop:bg-black/65"
           >
-            <h2 className="font-voz text-xl font-medium text-pretty">¿Quieres reiniciar el test?</h2>
-            <p className="mt-2 text-texto-claro/80">Se borrarán todas tus respuestas y tus resultados actuales, y esta acción no se puede deshacer.</p>
+            <h2 id="dialogo-reiniciar-titulo" className="font-voz text-xl font-medium text-pretty">¿Quieres reiniciar el test?</h2>
+            <p id="dialogo-reiniciar-texto" className="mt-2 text-texto-claro/80">Se borrarán todas tus respuestas y tus resultados actuales, y esta acción no se puede deshacer.</p>
             <div className="mt-6 flex gap-2">
                   <button
                     type="button"
