@@ -1,6 +1,5 @@
 export const metadata = {
-  title: "Orientame.pe — Encuentra tu carrera con criterio",
-  description: "Test vocacional completo: personalidad, intereses y aptitudes. Descubre qué carreras van mejor contigo.",
+  title: "Orientame.pe — Encuentra tu carrera compatible",
 };
 
 export default function Home() {

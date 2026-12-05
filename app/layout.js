@@ -12,7 +12,7 @@ const karla = Karla({
 });
 
 export const metadata = {
-  title: "Encuentra tu carrera compatible",
+  title: "Orientame.pe — Encuentra tu carrera compatible",
   description: "Test vocacional completo: personalidad, intereses y aptitudes. Descubre qué carreras van mejor contigo.",
   robots: { index: false },
 };
