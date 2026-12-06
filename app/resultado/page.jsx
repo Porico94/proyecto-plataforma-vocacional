@@ -243,7 +243,9 @@
                   {MENSAJE_ERROR_PDF}
                 </p>
               )}
-
+              <p role="status" className="sr-only">
+                {generando ? 'Generando tu PDF…' : ''}
+              </p>
               <div className="mt-6 flex gap-2">
                 <button
                   type="button"
