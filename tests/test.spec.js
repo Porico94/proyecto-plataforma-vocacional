@@ -82,7 +82,7 @@ test.describe('Índice guardado inválido', () => {
 test.describe('Resultado con test incompleto', () => {
   test('storage vacío: avisa de la pregunta 1 y lleva al test', async ({ page }) => {
     await page.goto('/resultado');
-    await expect(page.getByText(/Falta completar la pregunta N° 1/)).toBeVisible();
+    await expect(page.getByText(/Falta completar la pregunta N°\u00a01/)).toBeVisible();
 
     await page.getByRole('button', { name: 'Ir al test' }).click();
     await expect(page).toHaveURL(/\/test$/);
@@ -102,7 +102,7 @@ test.describe('Resultado con test a medias', () => {
     }, respuestas);
     await page.reload();
 
-    await expect(page.getByText(/Falta completar la pregunta N° 31/)).toBeVisible();
+    await expect(page.getByText(/Falta completar la pregunta N°\u00a031/)).toBeVisible();
 
     await page.getByRole('button', { name: 'Ir al test' }).click();
     await expect(page).toHaveURL(/\/test$/);

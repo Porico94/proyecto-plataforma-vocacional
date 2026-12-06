@@ -135,7 +135,7 @@
       return (
         <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col items-center justify-center gap-6 px-4 py-8 text-center">
           <h1 className="font-voz text-2xl leading-snug font-medium text-pretty text-texto-claro sm:text-3xl">
-            Falta completar la pregunta N° {indicePendiente + 1}
+            Falta completar la pregunta N°&nbsp;{indicePendiente + 1}
           </h1>
           <button
             type="button"
@@ -214,6 +214,7 @@
                 id="nombre"
                 type="text"
                 ref={nombreRef}
+                spellCheck="false"
                 autoComplete="name"
                 value={nombre}
                 onChange={(e) => {
