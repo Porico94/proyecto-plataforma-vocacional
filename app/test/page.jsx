@@ -221,7 +221,7 @@ export default function TestVocacional() {
             className="mt-6 flex w-full items-center justify-center min-h-11.5 rounded-lg border-2 px-4 gap-2 relative isolate border-transparent text-texto-oscuro font-medium touch-manipulation focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amanecer focus-visible:ring-offset-2 focus-visible:ring-offset-noche
             before:absolute before:-inset-0.5 before:-z-10 before:rounded-lg before:bg-amanecer
             before:content-[''] before:transition-[filter,scale] before:duration-150
-            before:ease-out hover:before:brightness-110 motion-safe:active:before:scale-[0.97]"
+            before:ease-out hover:before:brightness-110 motion-safe:active:before:scale-[0.97] forced-colors:before:hidden"
             onClick={handleContinuar}
           >
             Continuar
@@ -257,7 +257,7 @@ export default function TestVocacional() {
                 Anterior
               </button>}
             <button
-              className="relative isolate flex basis-1/2 items-center justify-center min-h-11.5 rounded-lg border-2 border-transparent px-4 gap-2 text-texto-oscuro font-medium touch-manipulation focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amanecer focus-visible:ring-offset-2 focus-visible:ring-offset-noche before:absolute before:-inset-0.5 before:-z-10 before:rounded-lg before:bg-amanecer before:content-[''] before:transition-[filter,scale] before:duration-150 before:ease-out hover:before:brightness-110 motion-safe:active:before:scale-[0.97]"
+              className="relative isolate flex basis-1/2 items-center justify-center min-h-11.5 rounded-lg border-2 border-transparent px-4 gap-2 text-texto-oscuro font-medium touch-manipulation focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amanecer focus-visible:ring-offset-2 focus-visible:ring-offset-noche before:absolute before:-inset-0.5 before:-z-10 before:rounded-lg before:bg-amanecer before:content-[''] before:transition-[filter,scale] before:duration-150 before:ease-out hover:before:brightness-110 motion-safe:active:before:scale-[0.97] forced-colors:before:hidden"
               onClick={handleSiguiente}
             >
               {esUltimaPregunta ? 'Ver resultado' : 'Siguiente'}
