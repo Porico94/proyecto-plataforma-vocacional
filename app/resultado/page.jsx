@@ -153,7 +153,7 @@
     if (!resultado) {
       return (
         <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col items-center justify-center px-4 py-8 text-center">
-          <h1 className="mb-8 animate-aparecer-lento font-voz text-2xl leading-snug font-medium text-pretty text-texto-claro sm:text-3xl">
+          <h1 className="font-voz text-2xl leading-snug font-medium text-pretty text-texto-claro sm:text-3xl">
             Cargando resultados…
           </h1>
         </main>
@@ -162,7 +162,7 @@
       return (  
         <main className="mx-auto w-full max-w-2xl px-4 py-8">          
           <section>
-            <h1 className="mb-8 font-voz text-2xl leading-snug font-medium text-pretty text-texto-claro sm:text-3xl">
+            <h1 className="mb-8 animate-aparecer-lento font-voz text-2xl leading-snug font-medium text-pretty text-texto-claro sm:text-3xl">
               ¡Listo! Estas son las 10 carreras que mejor encajan contigo.
             </h1>            
             <ol role="list" className="flex flex-col gap-4">
