@@ -31,6 +31,7 @@ html {
   --animate-subir: subir 280ms ease-out;
   --animate-aparecer-fila: aparecer 280ms ease-out backwards;
   --animate-subir-fila: subir 280ms ease-out backwards;
+  --animate-crecer: crecer 600ms ease-out backwards;
 
   @keyframes subir {
     from {
@@ -39,6 +40,15 @@ html {
     }
     to {
       opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes crecer {
+    from {
+      transform: scaleX(0);
+    }
+    to {
       transform: none;
     }
   }

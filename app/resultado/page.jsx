@@ -14,6 +14,8 @@
 
   const MENSAJE_ERROR_PDF =
   'No se pudo generar tu PDF en este momento. Revisa tu conexión a internet y vuelve a intentarlo.';
+  const PASO_FILA_MS = 250;
+  const DURACION_FILA_MS = 280;
 
   export default function Resultado() {
     const router = useRouter();
@@ -168,7 +170,7 @@
                 <li
                   key={carrera.carreraId}
                   className="animate-aparecer-fila motion-safe:animate-subir-fila"
-                  style={{ animationDelay: `${index * 40}ms` }}
+                  style={{ animationDelay: `${index * PASO_FILA_MS}ms` }}
                 >
                   <div className="flex items-baseline justify-between gap-3">
                     <p className="text-lg text-texto-claro">
@@ -181,8 +183,11 @@
                   </div>
                   <div aria-hidden="true" className="mt-2 h-1.5 rounded-full bg-texto-claro/40">
                     <div
-                      className="h-full rounded-full bg-amanecer"
-                      style={{ width: `${carrera.total}%` }}
+                      className="h-full origin-left rounded-full bg-amanecer motion-safe:animate-crecer"
+                      style={{ 
+                        width: `${carrera.total}%`,
+                        animationDelay: `${index * PASO_FILA_MS + DURACION_FILA_MS}ms`,
+                      }}                      
                     />
                   </div>
                 </li>
