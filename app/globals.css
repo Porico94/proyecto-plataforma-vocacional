@@ -29,6 +29,8 @@ html {
 
   --animate-aparecer-lento: aparecer 280ms ease-out;
   --animate-subir: subir 280ms ease-out;
+  --animate-aparecer-fila: aparecer 280ms ease-out backwards;
+  --animate-subir-fila: subir 280ms ease-out backwards;
 
   @keyframes subir {
     from {

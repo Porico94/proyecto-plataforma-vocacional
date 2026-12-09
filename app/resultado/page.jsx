@@ -165,7 +165,11 @@
             </h1>            
             <ol role="list" className="flex flex-col gap-4">
               {top10.map((carrera, index) => (
-                <li key={carrera.carreraId}>
+                <li
+                  key={carrera.carreraId}
+                  className="animate-aparecer-fila motion-safe:animate-subir-fila"
+                  style={{ animationDelay: `${index * 40}ms` }}
+                >
                   <div className="flex items-baseline justify-between gap-3">
                     <p className="text-lg text-texto-claro">
                       <span aria-hidden="true">{index + 1}. </span>
