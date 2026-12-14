@@ -53,6 +53,15 @@ test.describe('Resultado con el test completo (77 respuestas)', () => {
 
     await expect(titulo).toHaveCSS('animation-name', 'aparecer');
   });
+
+  test('sin reduce, las filas suben (animation-name subir)', async ({ page }) => {
+    const filas = page.locator('ol > li');
+
+    await expect(filas).toHaveCount(10);
+
+    await expect(filas.nth(0)).toHaveCSS('animation-name', 'subir');
+    await expect(filas.nth(9)).toHaveCSS('animation-name', 'subir');
+  });
 });
 
 test.describe('Resultado con "reducir movimiento" activado', () => {
@@ -78,5 +87,5 @@ test.describe('Resultado con "reducir movimiento" activado', () => {
 
     await expect(filas.nth(0)).toHaveCSS('animation-name', 'aparecer');
     await expect(filas.nth(9)).toHaveCSS('animation-name', 'aparecer');
-  });
+  });  
 });
