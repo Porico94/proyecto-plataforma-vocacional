@@ -45,4 +45,12 @@ test.describe('Resultado con el test completo (77 respuestas)', () => {
       ).toBeLessThanOrEqual(0.5);
     }
   });
+
+  test('el h1 de resultados aparece con la animación "aparecer"', async ({ page }) => {
+    const titulo = page.getByRole('heading', { level: 1, name: /¡Listo!/ });
+
+    await expect(titulo).toBeVisible();
+
+    await expect(titulo).toHaveCSS('animation-name', 'aparecer');
+  });
 });
