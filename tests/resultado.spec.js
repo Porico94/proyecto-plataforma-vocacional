@@ -54,3 +54,29 @@ test.describe('Resultado con el test completo (77 respuestas)', () => {
     await expect(titulo).toHaveCSS('animation-name', 'aparecer');
   });
 });
+
+test.describe('Resultado con "reducir movimiento" activado', () => {
+  test.beforeEach(async ({ page }) => {
+    
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+
+    const respuestas = Object.fromEntries(
+      preguntas.map((p) => [p.id, p.tipo === 'aptitud' ? p.opciones[0] : 3])
+    );
+    await page.goto('/resultado');
+    await page.evaluate(
+      (r) => sessionStorage.setItem('respuestas', JSON.stringify(r)),
+      respuestas
+    );
+    await page.reload();
+  });
+
+  test('con reduce, las filas solo hacen fade (animation-name aparecer)', async ({ page }) => {
+    const filas = page.locator('ol > li');
+    
+    await expect(filas).toHaveCount(10);
+
+    await expect(filas.nth(0)).toHaveCSS('animation-name', 'aparecer');
+    await expect(filas.nth(9)).toHaveCSS('animation-name', 'aparecer');
+  });
+});
