@@ -62,6 +62,11 @@ test.describe('Resultado con el test completo (77 respuestas)', () => {
     await expect(filas.nth(0)).toHaveCSS('animation-name', 'subir');
     await expect(filas.nth(9)).toHaveCSS('animation-name', 'subir');
   });
+
+  test('sin reducir movimiento, la barra de la fila 1 usa la animación crecer', async ({ page }) => {
+    const barra = page.locator('.origin-left').nth(0);
+    await expect(barra).toHaveCSS('animation-name', 'crecer');
+  });
 });
 
 test.describe('Resultado con "reducir movimiento" activado', () => {
