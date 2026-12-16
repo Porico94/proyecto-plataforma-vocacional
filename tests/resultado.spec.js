@@ -79,6 +79,12 @@ test.describe('Resultado con el test completo (77 respuestas)', () => {
     await expect(filas.nth(0)).toHaveCSS('animation-delay', '0s');
     await expect(filas.nth(9)).toHaveCSS('animation-delay', '2.25s');
   });
+
+  test('el diálogo del nombre no tiene animación', async ({ page }) => {
+    await page.getByRole('button', { name: 'Guardar en PDF' }).click();
+    const dialogo = page.getByRole('dialog', { name: '¿Quieres poner tu nombre en el documento PDF?' });
+    await expect(dialogo).toHaveCSS('animation-name', 'none');
+  });
 });
 
 test.describe('Resultado con "reducir movimiento" activado', () => {
