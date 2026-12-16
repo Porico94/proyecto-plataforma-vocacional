@@ -67,6 +67,12 @@ test.describe('Resultado con el test completo (77 respuestas)', () => {
     const barra = page.locator('.origin-left').nth(0);
     await expect(barra).toHaveCSS('animation-name', 'crecer');
   });
+
+  test('el retraso de las barras 1 y 2 sigue index * paso + duración de la fila', async ({ page }) => {
+    const barras = page.locator('.origin-left');
+    await expect(barras.nth(0)).toHaveCSS('animation-delay', '0.28s');
+    await expect(barras.nth(1)).toHaveCSS('animation-delay', '0.53s');
+  });
 });
 
 test.describe('Resultado con "reducir movimiento" activado', () => {
