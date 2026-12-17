@@ -149,3 +149,22 @@ test.describe('Resultado con 30 respuestas', () => {
     await expect(page.getByText('Pregunta 6 de 18')).toBeVisible();
   });
 });
+
+test.describe('Resultado sin respuestas y con un índice viejo guardado', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/resultado');
+    await page.evaluate(() => sessionStorage.setItem('indice', JSON.stringify(40)));
+    await page.reload();
+  });
+
+  test('muestra Falta completar la pregunta N° 1 y lleva a la intro del test', async ({ page }) => {
+    await expect(
+      page.getByRole('heading', { name: /Falta completar la pregunta N°\s1/ })
+    ).toBeVisible();
+
+    await page.getByRole('button', { name: 'Ir al test' }).click();
+
+    await expect(page).toHaveURL(/\/test$/);
+    await expect(page.getByRole('heading', { name: /Nuevo bloque/ })).toBeVisible();
+  });
+});
