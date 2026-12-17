@@ -3,8 +3,7 @@ import { readFileSync } from 'node:fs';
 
 const preguntas = JSON.parse(readFileSync('data/preguntas.json', 'utf-8'));
 
-test.describe('Resultado con el test completo (77 respuestas)', () => {
-  // PREPARAR: corre antes de CADA test de este describe
+test.describe('Resultado con el test completo (77 respuestas)', () => {  
   test.beforeEach(async ({ page }) => {
     const respuestas = Object.fromEntries(
       preguntas.map((p) => [p.id, p.tipo === 'aptitud' ? p.opciones[0] : 3])
@@ -19,7 +18,7 @@ test.describe('Resultado con el test completo (77 respuestas)', () => {
   });
 
   test('muestra un h1 de resultados y 10 carreras en una lista', async ({ page }) => {
-    // "está": la pantalla de resultados, no "Cargando…"
+    
     await expect(
       page.getByRole('heading', { level: 1, name: /¡Listo!/ })
     ).toBeVisible();
@@ -121,5 +120,32 @@ test.describe('Resultado con "reducir movimiento" activado', () => {
   test('con reducir movimiento, la barra de la fila 1 no tiene animación', async ({ page }) => {
     const barra = page.locator('.origin-left').nth(0);
     await expect(barra).toHaveCSS('animation-name', 'none');
+  });
+});
+
+test.describe('Resultado con 30 respuestas', () => {
+  test.beforeEach(async ({ page }) => {
+    const respuestas = Object.fromEntries(
+      preguntas.slice(0,30).map((p) => [p.id, p.tipo === 'aptitud' ? p.opciones[0] : 3])
+    );
+
+    await page.goto('/resultado');
+    await page.evaluate(
+      (r) => sessionStorage.setItem('respuestas', JSON.stringify(r)),
+      respuestas
+    );
+    await page.reload();
+  });
+
+  test('muestra Falta completar la pregunta N° 31 y lleva a esa pregunta', async ({ page }) => {
+    await expect(
+      page.getByRole('heading', { name: /Falta completar la pregunta N°\s31/ })
+    ).toBeVisible();
+
+    await page.getByRole('button', { name: 'Ir al test' }).click();
+
+    await expect(page).toHaveURL(/\/test$/);
+    await expect(page.getByText(/Etapa 2 de 5/)).toBeVisible();
+    await expect(page.getByText('Pregunta 6 de 18')).toBeVisible();
   });
 });
