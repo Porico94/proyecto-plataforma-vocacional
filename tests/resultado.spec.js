@@ -85,6 +85,12 @@ test.describe('Resultado con el test completo (77 respuestas)', () => {
     const dialogo = page.getByRole('dialog', { name: '¿Quieres poner tu nombre en el documento PDF?' });
     await expect(dialogo).toHaveCSS('animation-name', 'none');
   });
+
+  test('el diálogo de reiniciar no tiene animación', async ({ page }) => {
+    await page.getByRole('button', { name: 'Reiniciar test' }).click();
+    const dialogo = page.getByRole('dialog', { name: '¿Quieres reiniciar el test?' });
+    await expect(dialogo).toHaveCSS('animation-name', 'none');
+  });
 });
 
 test.describe('Resultado con "reducir movimiento" activado', () => {
