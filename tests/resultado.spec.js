@@ -90,6 +90,15 @@ test.describe('Resultado con el test completo (77 respuestas)', () => {
     const dialogo = page.getByRole('dialog', { name: '¿Quieres reiniciar el test?' });
     await expect(dialogo).toHaveCSS('animation-name', 'none');
   });
+
+  test('"Guardar en PDF" abre el diálogo y el foco cae en el campo del nombre', async ({ page }) => {
+    await page.getByRole('button', { name: 'Guardar en PDF' }).click();
+
+    await expect(
+      page.getByRole('dialog', { name: '¿Quieres poner tu nombre en el documento PDF?' })
+    ).toBeVisible();
+    await expect(page.getByRole('textbox', { name: 'Tu nombre' })).toBeFocused();
+  });
 });
 
 test.describe('Resultado con "reducir movimiento" activado', () => {
