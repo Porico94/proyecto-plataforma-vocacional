@@ -159,7 +159,7 @@ test.describe('Resultado sin respuestas y con un índice viejo guardado', () => 
 
   test('muestra Falta completar la pregunta N° 1 y lleva a la intro del test', async ({ page }) => {
     await expect(
-      page.getByRole('heading', { name: /Falta completar la pregunta N°\s1/ })
+      page.getByRole('heading', { name: /Falta completar la pregunta N°\s1$/ })
     ).toBeVisible();
 
     await page.getByRole('button', { name: 'Ir al test' }).click();
