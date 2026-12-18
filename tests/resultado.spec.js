@@ -139,7 +139,7 @@ test.describe('Resultado con 30 respuestas', () => {
 
   test('muestra Falta completar la pregunta N° 31 y lleva a esa pregunta', async ({ page }) => {
     await expect(
-      page.getByRole('heading', { name: /Falta completar la pregunta N°\s31/ })
+      page.getByRole('heading', { name: /Falta completar la pregunta N°\s31$/ })
     ).toBeVisible();
 
     await page.getByRole('button', { name: 'Ir al test' }).click();
