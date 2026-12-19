@@ -99,6 +99,19 @@ test.describe('Resultado con el test completo (77 respuestas)', () => {
     ).toBeVisible();
     await expect(page.getByRole('textbox', { name: 'Tu nombre' })).toBeFocused();
   });
+
+  test('Escape cierra el diálogo del nombre y el foco vuelve a "Guardar en PDF"', async ({ page }) => {
+    const boton = page.getByRole('button', { name: 'Guardar en PDF' });
+    await boton.click();
+
+    const dialogo = page.getByRole('dialog', { name: '¿Quieres poner tu nombre en el documento PDF?' });
+    await expect(dialogo).toBeVisible();
+
+    await page.keyboard.press('Escape');
+
+    await expect(dialogo).toBeHidden();
+    await expect(boton).toBeFocused();
+  });
 });
 
 test.describe('Resultado con "reducir movimiento" activado', () => {
