@@ -125,6 +125,20 @@ test.describe('Resultado con el test completo (77 respuestas)', () => {
     await expect(dialogo).toBeHidden();
     await expect(boton).toBeFocused();
   });
+
+  test('Un nombre con caracteres no permitidos muestra el error y deja el foco en el campo', async ({ page }) => {
+    await page.getByRole('button', { name: 'Guardar en PDF' }).click();
+
+    const dialogo = page.getByRole('dialog', { name: '¿Quieres poner tu nombre en el documento PDF?' });
+    const campo = dialogo.getByRole('textbox', { name: 'Tu nombre' });
+
+    await campo.fill('Ana123');
+    await dialogo.getByRole('button', { name: 'Descargar PDF' }).click();
+
+    await expect(dialogo.locator('p[role="alert"]')).toHaveText(/Estás usando caracteres no permitidos/);
+    await expect(campo).toHaveAttribute('aria-invalid', 'true');
+    await expect(campo).toBeFocused();
+  });
 });
 
 test.describe('Resultado con "reducir movimiento" activado', () => {
