@@ -139,6 +139,21 @@ test.describe('Resultado con el test completo (77 respuestas)', () => {
     await expect(campo).toHaveAttribute('aria-invalid', 'true');
     await expect(campo).toBeFocused();
   });
+
+  test('El error del nombre desaparece al escribir', async ({ page }) => {
+    await page.getByRole('button', { name: 'Guardar en PDF' }).click();
+
+    const dialogo = page.getByRole('dialog', { name: '¿Quieres poner tu nombre en el documento PDF?' });
+    const campo = dialogo.getByRole('textbox', { name: 'Tu nombre' });
+    const alerta = dialogo.locator('p[role="alert"]');
+
+    await campo.fill('Ana123');
+    await dialogo.getByRole('button', { name: 'Descargar PDF' }).click();
+    await expect(alerta).toBeVisible();
+
+    await campo.fill('Ana');
+    await expect(alerta).toHaveCount(0);
+  });
 });
 
 test.describe('Resultado con "reducir movimiento" activado', () => {
