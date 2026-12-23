@@ -154,6 +154,27 @@ test.describe('Resultado con el test completo (77 respuestas)', () => {
     await campo.fill('Ana');
     await expect(alerta).toHaveCount(0);
   });
+
+  test('El error del nombre no sobrevive a cerrar y reabrir el diálogo', async ({ page }) => {
+    const abrir = page.getByRole('button', { name: 'Guardar en PDF' });
+    await abrir.click();
+
+    const dialogo = page.getByRole('dialog', { name: '¿Quieres poner tu nombre en el documento PDF?' });
+    const campo = dialogo.getByRole('textbox', { name: 'Tu nombre' });
+    const alerta = dialogo.locator('p[role="alert"]');
+
+    await campo.fill('Ana123');
+    await dialogo.getByRole('button', { name: 'Descargar PDF' }).click();
+    await expect(alerta).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    await expect(dialogo).toBeHidden();
+
+    await abrir.click();
+    await expect(dialogo).toBeVisible();
+    await expect(alerta).toHaveCount(0);
+    await expect(campo).toHaveValue('');
+  });
 });
 
 test.describe('Resultado con "reducir movimiento" activado', () => {
