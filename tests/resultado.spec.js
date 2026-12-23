@@ -175,6 +175,15 @@ test.describe('Resultado con el test completo (77 respuestas)', () => {
     await expect(alerta).toHaveCount(0);
     await expect(campo).toHaveValue('');
   });
+
+  test('Cancelar no envía el formulario del nombre', async ({ page }) => {
+    await page.getByRole('button', { name: 'Guardar en PDF' }).click();
+
+    const dialogo = page.getByRole('dialog', { name: '¿Quieres poner tu nombre en el documento PDF?' });
+    const cancelar = dialogo.getByRole('button', { name: 'Cancelar' });
+
+    await expect(cancelar).toHaveAttribute('type', 'button');
+  });
 });
 
 test.describe('Resultado con "reducir movimiento" activado', () => {
