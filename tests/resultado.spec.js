@@ -209,6 +209,23 @@ test.describe('Resultado con el test completo (77 respuestas)', () => {
 
     expect(descarga.suggestedFilename()).toMatch(/^Orientame-resultado-Maria-Nanez-\d{4}-\d{2}-\d{2}\.pdf$/);
   });
+
+  test('Doble clic en "Descargar PDF" baja un solo archivo', async ({ page }) => {
+    await page.getByRole('button', { name: 'Guardar en PDF' }).click();
+
+    const dialogo = page.getByRole('dialog', { name: '¿Quieres poner tu nombre en el documento PDF?' });
+
+    let descargas = 0;
+    page.on('download', () => {
+      descargas += 1;
+    });
+
+    await dialogo.getByRole('button', { name: 'Descargar PDF' }).dblclick();
+    await expect(dialogo).toBeHidden();
+    await page.waitForTimeout(1000);
+
+    expect(descargas).toBe(1);
+  });
 });
 
 test.describe('Resultado con "reducir movimiento" activado', () => {
