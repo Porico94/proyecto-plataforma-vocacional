@@ -226,6 +226,20 @@ test.describe('Resultado con el test completo (77 respuestas)', () => {
 
     expect(descargas).toBe(1);
   });
+
+  test('Sin conexión, "Descargar PDF" muestra el error y deja el diálogo abierto', async ({ page, context }) => {
+    await page.getByRole('button', { name: 'Guardar en PDF' }).click();
+
+    const dialogo = page.getByRole('dialog', { name: '¿Quieres poner tu nombre en el documento PDF?' });
+    const boton = dialogo.getByRole('button', { name: 'Descargar PDF' });
+
+    await context.setOffline(true);
+    await boton.click();
+
+    await expect(dialogo.locator('p[role="alert"]')).toHaveText(/No se pudo generar tu PDF/);
+    await expect(dialogo).toBeVisible();
+    await expect(boton).toHaveText('Descargar PDF');
+  });
 });
 
 test.describe('Resultado con "reducir movimiento" activado', () => {
