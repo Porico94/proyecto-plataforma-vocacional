@@ -196,6 +196,19 @@ test.describe('Resultado con el test completo (77 respuestas)', () => {
 
     expect(descarga.suggestedFilename()).toMatch(/^Orientame-resultado-\d{4}-\d{2}-\d{2}\.pdf$/);
   });
+
+  test('Descargar con nombre baja un PDF con el nombre limpio en el archivo', async ({ page }) => {
+    await page.getByRole('button', { name: 'Guardar en PDF' }).click();
+
+    const dialogo = page.getByRole('dialog', { name: '¿Quieres poner tu nombre en el documento PDF?' });
+    await dialogo.getByRole('textbox', { name: 'Tu nombre' }).fill('María Ñañez');
+
+    const descargaPendiente = page.waitForEvent('download');
+    await dialogo.getByRole('button', { name: 'Descargar PDF' }).click();
+    const descarga = await descargaPendiente;
+
+    expect(descarga.suggestedFilename()).toMatch(/^Orientame-resultado-Maria-Nanez-\d{4}-\d{2}-\d{2}\.pdf$/);
+  });
 });
 
 test.describe('Resultado con "reducir movimiento" activado', () => {
