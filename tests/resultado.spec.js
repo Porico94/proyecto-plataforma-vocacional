@@ -184,6 +184,18 @@ test.describe('Resultado con el test completo (77 respuestas)', () => {
 
     await expect(cancelar).toHaveAttribute('type', 'button');
   });
+
+  test('Descargar sin nombre baja un PDF sin segmento de nombre en el archivo', async ({ page }) => {
+    await page.getByRole('button', { name: 'Guardar en PDF' }).click();
+
+    const dialogo = page.getByRole('dialog', { name: '¿Quieres poner tu nombre en el documento PDF?' });
+
+    const descargaPendiente = page.waitForEvent('download');
+    await dialogo.getByRole('button', { name: 'Descargar PDF' }).click();
+    const descarga = await descargaPendiente;
+
+    expect(descarga.suggestedFilename()).toMatch(/^Orientame-resultado-\d{4}-\d{2}-\d{2}\.pdf$/);
+  });
 });
 
 test.describe('Resultado con "reducir movimiento" activado', () => {
