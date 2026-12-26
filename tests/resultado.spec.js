@@ -240,6 +240,16 @@ test.describe('Resultado con el test completo (77 respuestas)', () => {
     await expect(dialogo).toBeVisible();
     await expect(boton).toHaveText('Descargar PDF');
   });
+
+  test('Las dos listas de /resultado llevan role="list"', async ({ page }) => {
+    const carreras = page.locator('ol');
+    await expect(carreras).toHaveCount(1);
+    await expect(carreras).toHaveAttribute('role', 'list');
+
+    const consejos = page.locator('ul');
+    await expect(consejos).toHaveCount(1);
+    await expect(consejos).toHaveAttribute('role', 'list');
+  });
 });
 
 test.describe('Resultado con "reducir movimiento" activado', () => {
@@ -297,7 +307,7 @@ test.describe('Resultado con 30 respuestas', () => {
     await expect(page).toHaveURL(/\/test$/);
     await expect(page.getByText(/Etapa 2 de 5/)).toBeVisible();
     await expect(page.getByText('Pregunta 6 de 18')).toBeVisible();
-  });
+  });  
 });
 
 test.describe('Resultado sin respuestas y con un índice viejo guardado', () => {
