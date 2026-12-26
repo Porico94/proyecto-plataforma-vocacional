@@ -250,6 +250,17 @@ test.describe('Resultado con el test completo (77 respuestas)', () => {
     await expect(consejos).toHaveCount(1);
     await expect(consejos).toHaveAttribute('role', 'list');
   });
+
+  test('A 320 px el diálogo del nombre no desborda en horizontal', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.getByRole('button', { name: 'Guardar en PDF' }).click();
+
+    const dialogo = page.getByRole('dialog', { name: '¿Quieres poner tu nombre en el documento PDF?' });
+    await expect(dialogo).toBeVisible();
+
+    const desborde = await dialogo.evaluate((d) => d.scrollWidth - d.clientWidth);
+    expect(desborde).toBe(0);
+  });
 });
 
 test.describe('Resultado con "reducir movimiento" activado', () => {
