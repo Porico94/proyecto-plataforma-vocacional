@@ -318,3 +318,16 @@ test.describe('Resultado sin respuestas y con un índice viejo guardado', () => 
     await expect(page.getByRole('heading', { name: /Nuevo bloque/ })).toBeVisible();
   });
 });
+
+test.describe('Títulos por ruta', () => {
+  test('cada ruta tiene su propio título', async ({ page }) => {
+    await page.goto('/');
+    await expect(page).toHaveTitle('Orientame.pe — Encuentra tu carrera compatible');
+
+    await page.goto('/test');
+    await expect(page).toHaveTitle('Test vocacional — Orientame.pe');
+
+    await page.goto('/resultado');
+    await expect(page).toHaveTitle('Tus resultados — Orientame.pe');
+  });
+});
