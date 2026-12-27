@@ -272,6 +272,19 @@ test.describe('Resultado con el test completo (77 respuestas)', () => {
     const desborde = await dialogo.evaluate((d) => d.scrollWidth - d.clientWidth);
     expect(desborde).toBe(0);
   });
+
+  test('En alto contraste, "Guardar en PDF" oculta el relleno y conserva su borde', async ({ page }) => {
+    await page.emulateMedia({ forcedColors: 'active' });
+
+    const boton = page.getByRole('button', { name: 'Guardar en PDF' });
+    await expect(boton).toBeVisible();
+
+    await expect(boton).toHaveCSS('border-top-width', '2px');
+    const displayBefore = await boton.evaluate(
+      (el) => getComputedStyle(el, '::before').display
+    );
+    expect(displayBefore).toBe('none');
+  });
 });
 
 test.describe('Resultado con "reducir movimiento" activado', () => {
