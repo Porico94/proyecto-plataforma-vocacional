@@ -261,6 +261,17 @@ test.describe('Resultado con el test completo (77 respuestas)', () => {
     const desborde = await dialogo.evaluate((d) => d.scrollWidth - d.clientWidth);
     expect(desborde).toBe(0);
   });
+
+  test('A 320 px el diálogo de reiniciar no desborda en horizontal', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.getByRole('button', { name: 'Reiniciar test' }).click();
+
+    const dialogo = page.getByRole('dialog', { name: '¿Quieres reiniciar el test?' });
+    await expect(dialogo).toBeVisible();
+
+    const desborde = await dialogo.evaluate((d) => d.scrollWidth - d.clientWidth);
+    expect(desborde).toBe(0);
+  });
 });
 
 test.describe('Resultado con "reducir movimiento" activado', () => {
