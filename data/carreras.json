@@ -3184,5 +3184,57 @@
       "Generación con energías renovables",
       "Sector eléctrico, industrial y minero"
     ]
+  },
+  {
+    "id": "mecanica-produccion-tecnica",
+    "nombre": "Mecánica de Producción",
+    "tipo": "tecnica",
+    "duracionAnios": 3,
+    "vocacionRelacionada": "ingenieria-mecanica",
+    "riasec": { "R": 9, "I": 4, "A": 1, "S": 0, "E": 0, "C": 5 },
+    "aptitudes": { "espacial": 5, "logica": 5, "numerica": 4, "verbal": 4 },
+    "personalidad": { "responsabilidad": 8, "apertura": 4, "estabilidad": 6, "extraversion": 3, "amabilidad": 4 },
+    "inteligencias_multiples": ["corporal-cinestesica", "espacial", "logico-matematica"],
+    "valores": ["autonomia"],
+    "universidades": [
+      { "nombre": "SENATI", "region": "nacional", "tipoGestion": "particular" }
+    ],
+    "sectoresEmpleo": [
+      "Fabricación de partes y piezas de maquinaria",
+      "Industria de maquinaria en general",
+      "Equipos y aparatos de precisión",
+      "Talleres de reparación y servicios mecánicos"
+    ]
+  },
+  {
+    "id": "medicina-veterinaria",
+    "nombre": "Medicina Veterinaria",
+    "tipo": "universitaria",
+    "duracionAnios": 5,
+    "vocacionRelacionada": null,
+    "riasec": { "R": 7, "I": 7, "A": 0, "S": 4, "E": 1, "C": 4 },
+    "aptitudes": { "espacial": 4, "logica": 7, "numerica": 5, "verbal": 7 },
+    "personalidad": { "responsabilidad": 8, "apertura": 6, "estabilidad": 7, "extraversion": 5, "amabilidad": 7 },
+    "inteligencias_multiples": ["naturalista", "logico-matematica", "interpersonal"],
+    "valores": ["impacto_social", "sostenibilidad", "autonomia"],
+    "universidades": [
+      { "nombre": "Universidad Nacional Mayor de San Marcos", "region": "Lima", "tipoGestion": "nacional" },
+      { "nombre": "Universidad Peruana Cayetano Heredia", "region": "Lima", "tipoGestion": "particular" },
+      { "nombre": "Universidad Científica del Sur", "region": "Lima", "tipoGestion": "particular" },
+      { "nombre": "UPC", "region": "Lima", "tipoGestion": "particular" },
+      { "nombre": "Universidad Ricardo Palma", "region": "Lima", "tipoGestion": "particular" },
+      { "nombre": "Universidad Peruana Los Andes", "region": "Huancayo", "tipoGestion": "particular" },
+      { "nombre": "Universidad Nacional del Altiplano", "region": "Puno", "tipoGestion": "nacional" },
+      { "nombre": "Universidad Nacional Pedro Ruiz Gallo", "region": "Lambayeque", "tipoGestion": "nacional" },
+      { "nombre": "Universidad Nacional Jorge Basadre Grohmann", "region": "Tacna", "tipoGestion": "nacional" },
+      { "nombre": "Universidad Nacional de San Martín", "region": "San Martín", "tipoGestion": "nacional" }
+    ],
+    "notaCobertura": "Esta carrera se dicta en más universidades del Perú; se listan solo algunas representativas.",
+    "sectoresEmpleo": [
+      "Clínica y cirugía de animales",
+      "Producción pecuaria e inocuidad de alimentos",
+      "Salud pública y control de enfermedades",
+      "Investigación y conservación"
+    ]
   }
 ]
