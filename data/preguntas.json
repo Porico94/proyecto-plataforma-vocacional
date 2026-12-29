@@ -1,7 +1,7 @@
 [
   { "id": "pers-apertura-01", "dimension": "personalidad", "subdimension": "apertura", "texto": "Disfruto explorando ideas, lugares o actividades que nunca antes había probado.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": false },
   { "id": "pers-apertura-02", "dimension": "personalidad", "subdimension": "apertura", "texto": "Prefiero seguir rutinas conocidas antes que probar algo distinto.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": true },
-  { "id": "pers-apertura-03", "dimension": "personalidad", "subdimension": "apertura", "texto": "Me gusta imaginar cómo podrían ser las cosas si fueran diferentes a como son.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": false },
+  { "id": "pers-apertura-03", "dimension": "personalidad", "subdimension": "apertura", "texto": "Me gusta imaginar cómo serían las cosas si fueran distintas.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": false },
   { "id": "pers-apertura-04", "dimension": "personalidad", "subdimension": "apertura", "texto": "Me incomoda cuando un plan cambia de último momento sin previo aviso.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": true },
   { "id": "pers-apertura-05", "dimension": "personalidad", "subdimension": "apertura", "texto": "Me interesa aprender sobre temas fuera de lo que normalmente estudio o hago.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": false },
 
@@ -17,8 +17,8 @@
   { "id": "pers-extraversion-04", "dimension": "personalidad", "subdimension": "extraversion", "texto": "Después de socializar mucho tiempo, necesito estar en silencio para recuperar energía.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": true },
   { "id": "pers-extraversion-05", "dimension": "personalidad", "subdimension": "extraversion", "texto": "Me gusta ser el centro de atención en reuniones o eventos.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": false },
 
-  { "id": "pers-amabilidad-01", "dimension": "personalidad", "subdimension": "amabilidad", "texto": "Me preocupo genuinamente por el bienestar de las personas a mi alrededor.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": false },
-  { "id": "pers-amabilidad-02", "dimension": "personalidad", "subdimension": "amabilidad", "texto": "Prefiero ganar una discusión antes que ceder, aunque el otro tenga algo de razón.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": true },
+  { "id": "pers-amabilidad-01", "dimension": "personalidad", "subdimension": "amabilidad", "texto": "Me importa de verdad cómo están las personas que me rodean.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": false },
+  { "id": "pers-amabilidad-02", "dimension": "personalidad", "subdimension": "amabilidad", "texto": "Prefiero ganar una discusión, aunque la otra persona tenga algo de razón.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": true },
   { "id": "pers-amabilidad-03", "dimension": "personalidad", "subdimension": "amabilidad", "texto": "Suelo confiar en las buenas intenciones de los demás.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": false },
   { "id": "pers-amabilidad-04", "dimension": "personalidad", "subdimension": "amabilidad", "texto": "Me cuesta ser paciente cuando alguien no entiende algo tan rápido como yo.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": true },
   { "id": "pers-amabilidad-05", "dimension": "personalidad", "subdimension": "amabilidad", "texto": "Disfruto ayudar a otros aunque no reciba nada a cambio.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": false },
@@ -39,7 +39,7 @@
 
   { "id": "riasec-artistico-01", "dimension": "riasec", "subdimension": "A", "texto": "Me gusta crear cosas originales: dibujar, escribir, componer música, diseñar.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": false },
   { "id": "riasec-artistico-02", "dimension": "riasec", "subdimension": "A", "texto": "Prefiero actividades donde pueda expresarme libremente antes que seguir reglas fijas.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": false },
-  { "id": "riasec-artistico-03", "dimension": "riasec", "subdimension": "A", "texto": "Me interesa mucho la estética: cómo se ve, suena o se siente algo.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": false },
+  { "id": "riasec-artistico-03", "dimension": "riasec", "subdimension": "A", "texto": "Me fijo mucho en cómo se ve, suena o se siente algo.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": false },
 
   { "id": "riasec-social-01", "dimension": "riasec", "subdimension": "S", "texto": "Me gusta enseñar, guiar o ayudar a otras personas a mejorar.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": false },
   { "id": "riasec-social-02", "dimension": "riasec", "subdimension": "S", "texto": "Prefiero trabajar directamente con personas antes que con datos u objetos.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": false },
@@ -47,7 +47,7 @@
 
   { "id": "riasec-emprendedor-01", "dimension": "riasec", "subdimension": "E", "texto": "Me gusta convencer, negociar o liderar un grupo hacia un objetivo.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": false },
   { "id": "riasec-emprendedor-02", "dimension": "riasec", "subdimension": "E", "texto": "Me atrae la idea de iniciar y dirigir mi propio negocio o proyecto.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": false },
-  { "id": "riasec-emprendedor-03", "dimension": "riasec", "subdimension": "E", "texto": "Disfruto tomar decisiones y asumir riesgos calculados por un beneficio mayor.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": false },
+  { "id": "riasec-emprendedor-03", "dimension": "riasec", "subdimension": "E", "texto": "Me animo a probar cosas arriesgadas si lo pensé bien y puedo ganar algo importante.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": false },
 
   { "id": "riasec-convencional-01", "dimension": "riasec", "subdimension": "C", "texto": "Me gusta organizar información, archivos o procesos de forma ordenada.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": false },
   { "id": "riasec-convencional-02", "dimension": "riasec", "subdimension": "C", "texto": "Prefiero seguir procedimientos claros antes que improvisar sobre la marcha.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": false },
@@ -85,7 +85,7 @@
   },
   {
     "id": "apt-espacial-01", "dimension": "aptitudes", "subdimension": "espacial",
-    "texto": "Si giras un cuadrado 45°, ¿qué figura parece formarse en sus bordes visibles?",
+    "texto": "Giras un cuadrado 45°. ¿A qué figura se parece ahora?",
     "tipo": "aptitud", "opciones": ["Un círculo", "Un rombo/diamante", "Un triángulo", "Un pentágono"], "respuestaCorrecta": "Un rombo/diamante"
   },
   {
@@ -100,8 +100,8 @@
   },
   {
     "id": "apt-logica-01", "dimension": "aptitudes", "subdimension": "logica",
-    "texto": "Todos los Zorbos son Wibbles. Algunos Wibbles son Trals. ¿Se puede concluir que 'algunos Zorbos son Trals'?",
-    "tipo": "aptitud", "opciones": ["Sí, siempre es cierto", "No, no se puede concluir con certeza", "Es falso siempre", "Falta información sobre Trals"], "respuestaCorrecta": "No, no se puede concluir con certeza"
+    "texto": "Todos los del club de ajedrez son de quinto año. Algunos alumnos de quinto año tocan guitarra. ¿Se puede asegurar que alguien del club de ajedrez toca guitarra?",
+    "tipo": "aptitud", "opciones": ["Sí, siempre es cierto", "No, no se puede concluir con certeza", "Es falso siempre", "Solo si el club tiene muchos integrantes"], "respuestaCorrecta": "No, no se puede concluir con certeza"
   },
   {
     "id": "apt-logica-02", "dimension": "aptitudes", "subdimension": "logica",
@@ -130,9 +130,9 @@
   { "id": "im-musical-02", "dimension": "inteligencias_multiples", "subdimension": "musical", "texto": "Me es fácil recordar canciones o crear ritmos propios.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": false },
 
   { "id": "im-interpersonal-01", "dimension": "inteligencias_multiples", "subdimension": "interpersonal", "texto": "Puedo darme cuenta con facilidad de cómo se siente otra persona aunque no lo diga.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": false },
-  { "id": "im-interpersonal-02", "dimension": "inteligencias_multiples", "subdimension": "interpersonal", "texto": "Se me da bien mediar cuando hay un conflicto entre otras personas.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": false },
+  { "id": "im-interpersonal-02", "dimension": "inteligencias_multiples", "subdimension": "interpersonal", "texto": "Se me da bien ayudar a que dos personas que discuten se pongan de acuerdo.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": false },
 
-  { "id": "im-intrapersonal-01", "dimension": "inteligencias_multiples", "subdimension": "intrapersonal", "texto": "Reflexiono con frecuencia sobre mis propias emociones y motivaciones.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": false },
+  { "id": "im-intrapersonal-01", "dimension": "inteligencias_multiples", "subdimension": "intrapersonal", "texto": "Suelo pensar en cómo me siento y por qué hago lo que hago.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": false },
   { "id": "im-intrapersonal-02", "dimension": "inteligencias_multiples", "subdimension": "intrapersonal", "texto": "Conozco bien mis propias fortalezas y debilidades.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": false },
 
   { "id": "im-naturalista-01", "dimension": "inteligencias_multiples", "subdimension": "naturalista", "texto": "Me interesa observar y entender la naturaleza, animales o el medio ambiente.", "tipo": "likert", "escala": { "min": 1, "max": 5, "etiquetas": ["Totalmente en desacuerdo", "En desacuerdo", "Neutral", "De acuerdo", "Totalmente de acuerdo"] }, "invertida": false },
