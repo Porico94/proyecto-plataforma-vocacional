@@ -3236,5 +3236,32 @@
       "Salud pública y control de enfermedades",
       "Investigación y conservación"
     ]
+  },
+  {
+    "id": "agronomia",
+    "nombre": "Agronomía",
+    "tipo": "universitaria",
+    "duracionAnios": 5,
+    "vocacionRelacionada": null,
+    "riasec": { "R": 8, "I": 9, "A": 2, "S": 1, "E": 1, "C": 4 },
+    "aptitudes": { "espacial": 4, "logica": 7, "numerica": 5, "verbal": 7 },
+    "personalidad": { "responsabilidad": 7, "apertura": 7, "estabilidad": 6, "extraversion": 5, "amabilidad": 6 },
+    "inteligencias_multiples": ["naturalista", "logico-matematica", "interpersonal"],
+    "valores": ["sostenibilidad", "autonomia", "impacto_social"],
+    "universidades": [
+      { "nombre": "Universidad Nacional Agraria La Molina", "region": "Lima", "tipoGestion": "nacional" },
+      { "nombre": "Universidad Nacional del Centro del Perú", "region": "Huancayo", "tipoGestion": "nacional" },
+      { "nombre": "Universidad Nacional Pedro Ruiz Gallo", "region": "Lambayeque", "tipoGestion": "nacional" },
+      { "nombre": "Universidad Nacional San Luis Gonzaga", "region": "Ica", "tipoGestion": "nacional" },
+      { "nombre": "Universidad Nacional de San Agustín", "region": "Arequipa", "tipoGestion": "nacional" },
+      { "nombre": "Universidad Nacional de Trujillo", "region": "La Libertad", "tipoGestion": "nacional" },
+      { "nombre": "Universidad Nacional de San Antonio Abad del Cusco", "region": "Cusco", "tipoGestion": "nacional" }
+    ],
+    "sectoresEmpleo": [
+      "Producción agrícola sostenible",
+      "Sanidad vegetal y control de plagas",
+      "Gestión y extensión agraria",
+      "Investigación agraria y biotecnología vegetal"
+    ]
   }
 ]
