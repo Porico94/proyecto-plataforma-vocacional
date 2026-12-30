@@ -3325,5 +3325,36 @@
       "Industria farmacéutica y control de calidad",
       "Laboratorios de análisis clínicos y toxicológicos"
     ]
+  },
+  {
+    "id": "administracion-turismo-hoteleria",
+    "nombre": "Administración en Turismo y Hotelería",
+    "tipo": "universitaria",
+    "duracionAnios": 5,
+    "vocacionRelacionada": null,
+    "riasec": { "R": 3, "I": 0, "A": 1, "S": 5, "E": 8, "C": 6 },
+    "aptitudes": { "espacial": 3, "logica": 6, "numerica": 5, "verbal": 7 },
+    "personalidad": { "responsabilidad": 7, "apertura": 7, "estabilidad": 7, "extraversion": 8, "amabilidad": 8 },
+    "inteligencias_multiples": ["interpersonal", "verbal-linguistica"],
+    "valores": ["trabajo_en_equipo", "autonomia"],
+    "universidades": [
+      { "nombre": "Universidad Nacional del Centro del Perú", "region": "Tarma", "tipoGestion": "nacional" },
+      { "nombre": "Universidad Nacional Mayor de San Marcos", "region": "Lima", "tipoGestion": "nacional" },
+      { "nombre": "Universidad de San Martín de Porres", "region": "Lima", "tipoGestion": "particular" },
+      { "nombre": "UPC", "region": "Lima", "tipoGestion": "particular" },
+      { "nombre": "Universidad San Ignacio de Loyola", "region": "Lima", "tipoGestion": "particular" },
+      { "nombre": "Universidad Científica del Sur", "region": "Lima", "tipoGestion": "particular" },
+      { "nombre": "Universidad César Vallejo", "region": "nacional", "tipoGestion": "particular" },
+      { "nombre": "Universidad Nacional de San Antonio Abad del Cusco", "region": "Cusco", "tipoGestion": "nacional" },
+      { "nombre": "Universidad Nacional del Altiplano", "region": "Puno", "tipoGestion": "nacional" },
+      { "nombre": "Universidad Nacional de Frontera", "region": "Piura", "tipoGestion": "nacional" }
+    ],
+    "notaCobertura": "Esta carrera se dicta en más universidades del Perú; se listan solo algunas representativas.",
+    "sectoresEmpleo": [
+      "Hoteles y alojamientos",
+      "Agencias de viajes y operadores turísticos",
+      "Organización de eventos y convenciones",
+      "Gestión de destinos turísticos"
+    ]
   }
 ]
