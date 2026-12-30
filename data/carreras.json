@@ -3263,5 +3263,36 @@
       "Gestión y extensión agraria",
       "Investigación agraria y biotecnología vegetal"
     ]
+  },
+  {
+    "id": "trabajo-social",
+    "nombre": "Trabajo Social",
+    "tipo": "universitaria",
+    "duracionAnios": 5,
+    "vocacionRelacionada": null,
+    "riasec": { "R": 1, "I": 4, "A": 3, "S": 9, "E": 3, "C": 4 },
+    "aptitudes": { "espacial": 3, "logica": 6, "numerica": 3, "verbal": 7 },
+    "personalidad": { "responsabilidad": 8, "apertura": 7, "estabilidad": 8, "extraversion": 7, "amabilidad": 9 },
+    "inteligencias_multiples": ["interpersonal", "intrapersonal", "verbal-linguistica"],
+    "valores": ["impacto_social", "trabajo_en_equipo"],
+    "universidades": [
+      { "nombre": "Universidad Nacional del Centro del Perú", "region": "Huancayo", "tipoGestion": "nacional" },
+      { "nombre": "Universidad Nacional Mayor de San Marcos", "region": "Lima", "tipoGestion": "nacional" },
+      { "nombre": "Universidad Nacional Federico Villarreal", "region": "Lima", "tipoGestion": "nacional" },
+      { "nombre": "PUCP", "region": "Lima", "tipoGestion": "particular" },
+      { "nombre": "Universidad Católica de Santa María", "region": "Arequipa", "tipoGestion": "particular" },
+      { "nombre": "Universidad Nacional de San Agustín", "region": "Arequipa", "tipoGestion": "nacional" },
+      { "nombre": "Universidad Nacional del Altiplano", "region": "Puno", "tipoGestion": "nacional" },
+      { "nombre": "Universidad Nacional de Trujillo", "region": "La Libertad", "tipoGestion": "nacional" },
+      { "nombre": "Universidad Nacional de San Cristóbal de Huamanga", "region": "Ayacucho", "tipoGestion": "nacional" },
+      { "nombre": "Universidad Nacional José Faustino Sánchez Carrión", "region": "Huacho", "tipoGestion": "nacional" }
+    ],
+    "notaCobertura": "Esta carrera se dicta en más universidades del Perú; se listan solo algunas representativas.",
+    "sectoresEmpleo": [
+      "Programas sociales del Estado y municipios",
+      "Salud y educación",
+      "Organizaciones no gubernamentales y desarrollo comunitario",
+      "Bienestar social y recursos humanos en empresas"
+    ]
   }
 ]
