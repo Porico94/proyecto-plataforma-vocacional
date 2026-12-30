@@ -3294,5 +3294,36 @@
       "Organizaciones no gubernamentales y desarrollo comunitario",
       "Bienestar social y recursos humanos en empresas"
     ]
+  },
+  {
+    "id": "farmacia-bioquimica",
+    "nombre": "Farmacia y Bioquímica",
+    "tipo": "universitaria",
+    "duracionAnios": 5,
+    "vocacionRelacionada": null,
+    "riasec": { "R": 3, "I": 7, "A": 1, "S": 6, "E": 2, "C": 5 },
+    "aptitudes": { "espacial": 3, "logica": 7, "numerica": 5, "verbal": 7 },
+    "personalidad": { "responsabilidad": 9, "apertura": 6, "estabilidad": 7, "extraversion": 5, "amabilidad": 7 },
+    "inteligencias_multiples": ["logico-matematica", "interpersonal", "verbal-linguistica"],
+    "valores": ["impacto_social", "trabajo_en_equipo"],
+    "universidades": [
+      { "nombre": "Universidad Peruana Los Andes", "region": "Huancayo", "tipoGestion": "particular" },
+      { "nombre": "Universidad Privada de Huancayo Franklin Roosevelt", "region": "Huancayo", "tipoGestion": "particular" },
+      { "nombre": "Universidad Nacional Mayor de San Marcos", "region": "Lima", "tipoGestion": "nacional" },
+      { "nombre": "Universidad Peruana Cayetano Heredia", "region": "Lima", "tipoGestion": "particular" },
+      { "nombre": "Universidad Científica del Sur", "region": "Lima", "tipoGestion": "particular" },
+      { "nombre": "Universidad Autónoma del Perú", "region": "Lima", "tipoGestion": "particular" },
+      { "nombre": "Universidad María Auxiliadora", "region": "Lima", "tipoGestion": "particular" },
+      { "nombre": "Universidad Nacional de Trujillo", "region": "La Libertad", "tipoGestion": "nacional" },
+      { "nombre": "Universidad Católica de Santa María", "region": "Arequipa", "tipoGestion": "particular" },
+      { "nombre": "Universidad Nacional de San Antonio Abad del Cusco", "region": "Cusco", "tipoGestion": "nacional" }
+    ],
+    "notaCobertura": "Esta carrera se dicta en más universidades del Perú; se listan solo algunas representativas.",
+    "sectoresEmpleo": [
+      "Farmacias y boticas",
+      "Hospitales y clínicas",
+      "Industria farmacéutica y control de calidad",
+      "Laboratorios de análisis clínicos y toxicológicos"
+    ]
   }
 ]
