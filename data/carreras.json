@@ -3387,5 +3387,30 @@
       "Agencias de publicidad e investigación de mercados",
       "Organizaciones no gubernamentales y proyectos"
     ]
+  },
+  {
+    "id": "marketing",
+    "nombre": "Marketing",
+    "tipo": "universitaria",
+    "duracionAnios": 5,
+    "vocacionRelacionada": null,
+    "riasec": { "R": 0, "I": 5, "A": 2, "S": 2, "E": 7, "C": 5 },
+    "aptitudes": { "espacial": 3, "logica": 7, "numerica": 5, "verbal": 7 },
+    "personalidad": { "responsabilidad": 7, "apertura": 8, "estabilidad": 6, "extraversion": 7, "amabilidad": 6 },
+    "inteligencias_multiples": ["logico-matematica", "verbal-linguistica", "interpersonal"],
+    "valores": ["creatividad", "trabajo_en_equipo"],
+    "universidades": [
+      { "nombre": "Universidad de Lima", "region": "Lima", "tipoGestion": "particular" },
+      { "nombre": "Universidad del Pacífico", "region": "Lima", "tipoGestion": "particular" },
+      { "nombre": "UPC", "region": "Lima", "tipoGestion": "particular" },
+      { "nombre": "Universidad ESAN", "region": "Lima", "tipoGestion": "particular" },
+      { "nombre": "Universidad San Ignacio de Loyola", "region": "Lima", "tipoGestion": "particular" }
+    ],
+    "sectoresEmpleo": [
+      "Investigación de mercados",
+      "Gestión de marcas y productos",
+      "Marketing digital y analítica",
+      "Áreas comerciales y de ventas"
+    ]
   }
 ]
