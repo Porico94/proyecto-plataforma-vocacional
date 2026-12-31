@@ -3187,7 +3187,7 @@
   },
   {
     "id": "mecanica-produccion-tecnica",
-    "nombre": "Mecánica de Producción",
+    "nombre": "Mecánica de Producción (técnico)",
     "tipo": "tecnica",
     "duracionAnios": 3,
     "vocacionRelacionada": "ingenieria-mecanica",
@@ -3355,6 +3355,37 @@
       "Agencias de viajes y operadores turísticos",
       "Organización de eventos y convenciones",
       "Gestión de destinos turísticos"
+    ]
+  },
+  {
+    "id": "ciencias-comunicacion",
+    "nombre": "Ciencias de la Comunicación",
+    "tipo": "universitaria",
+    "duracionAnios": 5,
+    "vocacionRelacionada": null,
+    "riasec": { "R": 0, "I": 3, "A": 5, "S": 4, "E": 7, "C": 4 },
+    "aptitudes": { "espacial": 4, "logica": 6, "numerica": 2, "verbal": 7 },
+    "personalidad": { "responsabilidad": 7, "apertura": 8, "estabilidad": 7, "extraversion": 8, "amabilidad": 7 },
+    "inteligencias_multiples": ["verbal-linguistica", "interpersonal"],
+    "valores": ["creatividad", "trabajo_en_equipo"],
+    "universidades": [
+      { "nombre": "Universidad Nacional del Centro del Perú", "region": "Huancayo", "tipoGestion": "nacional" },
+      { "nombre": "Universidad Continental", "region": "Huancayo", "tipoGestion": "particular" },
+      { "nombre": "Universidad Nacional Mayor de San Marcos", "region": "Lima", "tipoGestion": "nacional" },
+      { "nombre": "Universidad de Lima", "region": "Lima", "tipoGestion": "particular" },
+      { "nombre": "Universidad de San Martín de Porres", "region": "Lima", "tipoGestion": "particular" },
+      { "nombre": "UPC", "region": "Lima", "tipoGestion": "particular" },
+      { "nombre": "Universidad Nacional Federico Villarreal", "region": "Lima", "tipoGestion": "nacional" },
+      { "nombre": "Universidad Tecnológica del Perú", "region": "Lima", "tipoGestion": "particular" },
+      { "nombre": "Universidad Nacional José Faustino Sánchez Carrión", "region": "Huacho", "tipoGestion": "nacional" },
+      { "nombre": "Universidad César Vallejo", "region": "nacional", "tipoGestion": "particular" }
+    ],
+    "notaCobertura": "Esta carrera se dicta en más universidades del Perú; se listan solo algunas representativas.",
+    "sectoresEmpleo": [
+      "Medios de comunicación",
+      "Comunicación en empresas e instituciones públicas",
+      "Agencias de publicidad e investigación de mercados",
+      "Organizaciones no gubernamentales y proyectos"
     ]
   }
 ]
